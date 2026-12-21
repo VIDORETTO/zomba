@@ -1,10 +1,10 @@
-# Contêiner que entrega o jogo (arquivos estáticos). Fica na mesma rede do Caddy da frente (meucontroleml_default),
+# Contêiner que entrega o jogo (arquivos estáticos). Fica na mesma rede do Caddy da frente (edge),
 # que cuida do HTTPS e do endereço (bloco em edge-bloco.caddy). Sobe com: docker compose -f hospedagem/docker-compose.yml up -d
 name: zomba
 services:
   web:
     container_name: zomba-web
-    image: caddy:2.11.2-alpine
+    image: caddy:2.11.9-alpine
     restart: unless-stopped
     cpus: 0.25
     mem_limit: 64m
@@ -25,5 +25,5 @@ services:
     networks: [frente]
 networks:
   frente:
-    name: meucontroleml_default
+    name: edge
     external: true
